@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LP Toolkit — Leerpunt</title>
+  <meta name="description" content="Handleiding bij de Leerpunt Toolkit voor After Effects en Premiere: wat elk onderdeel doet en hoe je het gebruikt.">
+  <link rel="icon" href="assets/logo/leerpunt-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/guide.css?v=1.2">
+  <style>
+    /* onderdelen van de Toolkit: tekst links, screenshot rechts */
+    .tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+    .tool:first-of-type { border-top: 0; padding-top: 0; }
+    .tool h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+    .tool h3 .knop { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--nacht); color: var(--wit); }
+    .tool .wanneer { margin-top: 8px; color: var(--muted); }
+    .tool ol, .tool ul { margin-top: 12px; padding-left: 20px; font-size: 16px; }
+    .tool li + li { margin-top: 4px; }
+    .tool .velden { margin-top: 14px; font-size: 15px; }
+    .tool .velden b { font-family: var(--font-sans); }
+    .shot { position: relative; min-height: 220px; border-radius: var(--radius); background: var(--creme); border: 1.5px dashed color-mix(in srgb, var(--nacht) 25%, var(--wit)); overflow: hidden; display: grid; place-items: center; }
+    .shot::before { content: "Screenshot: " attr(data-label); padding: 24px; text-align: center; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--muted); }
+    .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--wit); }
+    .shot:has(img) { border-style: solid; border-color: var(--line); }
+    .paneel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .paneel .rule h4::before { background: var(--geel); }
+    kbd { font-family: var(--font-sans); font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--hemels); }
+    @media (max-width: 900px) { .tool, .paneel { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-circle" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="meta"><b>Leerpunt</b><span>LP Toolkit</span></div>
+      <img class="hero-logo" src="assets/logo/leerpunt-logo.png" alt="Leerpunt">
+    </div>
+    <div>
+      <h1>LP <em>Toolkit</em></h1>
+      <p class="lead">Eén paneel in After Effects dat de bouwstenen van de huisstijl voor je maakt: intro, lower third, tekstballon, spotlight, cirkel, titels en transities. Telkens in het juiste formaat, en klaar voor Premiere.</p>
+      <div class="badges">
+        <span class="pill">After Effects + Premiere</span>
+        <span class="pill outline">9:16 · 4:5 · 1:1 · 16:9</span>
+      </div>
+    </div>
+    <div class="hero-video">
+      <figure class="shot" data-label="het Toolkit-paneel in After Effects"><img src="assets/img/toolkit/paneel.png" alt="Het Leerpunt Toolkit-paneel" onerror="this.remove()"></figure>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Hoofdstukken">
+    <span class="label">Inhoud</span>
+    <nav>
+      <a href="#start"><span>01</span>Aan de slag</a>
+      <a href="#werking"><span>02</span>Zo werkt elke knop</a>
+      <a href="#beweging"><span>03</span>Beweging &amp; tekst</a>
+      <a href="#reels"><span>04</span>Reels</a>
+      <a href="#video"><span>05</span>Video</a>
+      <a href="#vormen"><span>06</span>Vormen</a>
+      <a href="#transities"><span>07</span>Transities</a>
+      <a href="#premiere"><span>08</span>In Premiere</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <!-- 01 -->
+    <section class="section" id="start">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2>Aan de slag</h2>
+        <p class="intro">Eén keer instellen per computer. Daarna open je de Toolkit gewoon via het Window-menu van After Effects.</p>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <h4>Eerste keer</h4>
+          <ul>
+            <li>Installeer het lettertype <b>Figtree</b> (alle gewichten).</li>
+            <li>Kopieer de map <code>05 Toolkit</code> naar je computer en zet <code>Leerpunt Toolkit.jsx</code> in <em>Applications › Adobe After Effects › Scripts › ScriptUI Panels</em>.</li>
+            <li>Herstart After Effects en open het paneel via <em>Window › Leerpunt Toolkit.jsx</em>.</li>
+            <li>In Premiere: voeg de map <code>05 Toolkit/mogrt</code> toe in <em>Graphics Templates</em> (het <kbd>+</kbd> naast <em>Local Templates</em>).</li>
+          </ul>
+        </div>
+        <div class="rule">
+          <h4>Goed om te weten</h4>
+          <ul>
+            <li>After Effects moet geïnstalleerd zijn, ook als je alleen in Premiere werkt: de templates draaien op de achtergrond in After Effects.</li>
+            <li>Na een update van de Toolkit: herstart After Effects.</li>
+            <li>Alle bouwstenen werken in 25 fps.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>Het paneel</h3>
+        <div class="paneel">
+          <div class="rule"><h4>Links: bewerken</h4><ul><li><b>Beweging</b>: huisstijl-easing op keyframes</li><li><b>Tekst</b>: tekst per woord of letter laten opbouwen</li><li><b>Reels</b>: de Raamwerk-reel en het omzetten naar keyframes</li></ul></div>
+          <div class="rule"><h4>Rechts: bouwstenen maken</h4><ul><li><b>Video</b>: lower third, logo-intro, logo-outro, achtergrond</li><li><b>Vormen</b>: titel, tekstballon, spotlight, cirkel</li><li><b>Transities</b>: cirkelmatte, vier cirkels</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section" id="werking">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>Zo werkt elke knop</h2>
+        <p class="intro">De bouwstenen werken allemaal op dezelfde manier. Ken je er één, dan ken je ze allemaal.</p>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <h4>Maken</h4>
+          <ul>
+            <li>Klik op een knop. Er opent een venster waarin je het <b>formaat</b> kiest (9:16, 4:5, 1:1 of 16:9), de kleur en eventueel de tekst.</li>
+            <li>De Toolkit maakt een nieuwe compositie in een eigen map in het projectvenster, met een volgnummer (bv. <em>LP tekstballonnen › LP tekstballon 9x16 - Ieder kind taalheld</em>).</li>
+            <li>Vink <b>Meteen exporteren als mogrt</b> aan om hem ook in Premiere te gebruiken.</li>
+          </ul>
+        </div>
+        <div class="rule">
+          <h4>Aanpassen</h4>
+          <ul>
+            <li>Elke compositie heeft een laag <b>LP … CONTROLS</b>. Daar staan de instellingen (kleur, richting, marge …). Dezelfde velden zie je in Premiere.</li>
+            <li><b>Lengte</b>: opbouw en afbouw hebben een vaste snelheid. Maak je de clip langer, dan blijft alleen de rustfase langer in beeld.</li>
+            <li><b>Tekst</b> typ je met eenvoudige opmaak: <code># titel</code>, <code>## tussentitel</code>, <code>**vet**</code>. De vorm past zich aan de hoeveelheid tekst aan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section" id="beweging">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>Beweging &amp; tekst</h2>
+        <p class="intro">Voor eigen animaties: zo beweegt wat je zelf maakt in het tempo van de huisstijl.</p>
+      </div>
+
+      <article class="tool">
+        <div>
+          <h3>Leerpunt ease <span class="knop">Beweging</span></h3>
+          <p class="wanneer">Voor elke beweging die je zelf keyframet.</p>
+          <ol>
+            <li>Selecteer het begin- én eindkeyframe van een beweging.</li>
+            <li>Klik op <b>Leerpunt ease</b>: de beweging vertrekt snel en landt zacht, zoals alle animaties van Leerpunt.</li>
+          </ol>
+          <p class="velden"><b>Kopieer ease / Plak ease</b> neemt de curve van een bestaande beweging over en zet ze op andere keyframes.</p>
+        </div>
+        <figure class="shot" data-label="keyframes met Leerpunt ease in de Graph Editor"><img src="assets/img/toolkit/ease.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Tekst opbouwen <span class="knop">Tekst</span></h3>
+          <p class="wanneer">Een eigen tekstlaag per woord (of per letter) laten verschijnen en weer verdwijnen.</p>
+          <ol>
+            <li>Selecteer een of meer tekstlagen.</li>
+            <li>Kies <b>Per woord</b> of <b>Per letter</b> en eventueel de duur in seconden.</li>
+            <li>Klik op <b>Opbouw</b> (vanaf het begin van de laag), <b>Afbraak</b> (tot het einde van de laag) of <b>Beide</b>.</li>
+          </ol>
+        </div>
+        <figure class="shot" data-label="tekst die per woord opbouwt"><img src="assets/img/toolkit/tekst.png" alt="" onerror="this.remove()"></figure>
+      </article>
+    </section>
+
+    <!-- 04 -->
+    <section class="section" id="reels">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2>Reels</h2>
+        <p class="intro">Een volledige reel in de huisstijl, opgebouwd uit scènes die je zelf invult.</p>
+      </div>
+
+      <article class="tool">
+        <div>
+          <h3>Nieuwe Raamwerk-reel <span class="knop">Reels</span></h3>
+          <p class="wanneer">Voor een reel die een kader of raamwerk voorstelt: opener, kantelzin, uitleg en logo's.</p>
+          <ol>
+            <li>Klik op <b>Nieuwe Raamwerk-reel</b> en vul de teksten in.</li>
+            <li>Vervang de grijze laag <em>FOTO HIER</em> door je eigen foto.</li>
+            <li>Verschuif de <b>markers</b> bovenaan de tijdlijn om scènes langer of korter te maken; alles schuift mee.</li>
+            <li>Op <b>LP CONTROLS</b> stel je marges en de positie van de foto bij (<em>Foto - X / Y / zoom</em>).</li>
+          </ol>
+        </div>
+        <figure class="shot" data-label="een Raamwerk-reel, scène 2"><img src="assets/img/toolkit/raamwerk.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Zet rig om naar keyframes <span class="knop">Reels</span></h3>
+          <p class="wanneer">Als je iets wilt aanpassen wat de automatische opbouw niet toelaat.</p>
+          <ol>
+            <li>Open de compositie en klik op de knop.</li>
+            <li>Je krijgt een kopie waarin alles als gewone keyframes staat. Het origineel blijft ongewijzigd.</li>
+          </ol>
+        </div>
+        <figure class="shot" data-label="de kopie met keyframes in de tijdlijn"><img src="assets/img/toolkit/keyframes.png" alt="" onerror="this.remove()"></figure>
+      </article>
+    </section>
+
+    <!-- 05 -->
+    <section class="section" id="video">
+      <div class="section-head">
+        <span class="num">05</span>
+        <h2>Video</h2>
+        <p class="intro">Bouwstenen rond een spreker of een opname: begin, naam, einde en achtergrond.</p>
+      </div>
+
+      <article class="tool">
+        <div>
+          <h3>Logo-intro <span class="knop">Video</span></h3>
+          <p class="wanneer">Het begin van een video: het logo verschijnt, daarna opent vanuit de punt een spotlight die de video onthult.</p>
+          <ol>
+            <li>Klik op <b>Logo-intro</b> en kies het formaat.</li>
+            <li>Leg de intro <b>boven</b> je video, vanaf het begin. Waar de spotlight opengaat, zie je de video eronder.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> achtergrondkleur, logo schaal, richting waarin de punt vertrekt.</p>
+        </div>
+        <figure class="shot" data-label="logo-intro, spotlight opent op de spreker"><img src="assets/img/toolkit/logo-intro.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Lower third <span class="knop">Video</span></h3>
+          <p class="wanneer">Naam en functie van een spreker, in de vormgeving van de Leerpunt-naamkaartjes.</p>
+          <ol>
+            <li>Klik op <b>Lower third</b>, vul naam en functie in en kies het formaat.</li>
+            <li>Kies twee vlakken (standaard) of één vlak.</li>
+            <li>Leg hem boven de video, zodra de spreker in beeld is. Vijf seconden is een goede lengte.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> naam, functie, positie (in % van de hoogte), centreren, stijl.</p>
+        </div>
+        <figure class="shot" data-label="lower third op een spreker"><img src="assets/img/toolkit/lower-third.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Logo-outro <span class="knop">Video</span></h3>
+          <p class="wanneer">Het einde van een video: de punt komt binnen, de spotlight sluit over de video en het logo bouwt op.</p>
+          <ol>
+            <li>Klik op <b>Logo-outro</b> en kies formaat en achtergrondkleur.</li>
+            <li>Leg de outro boven het einde van de video, zodat hij ongeveer anderhalve seconde vóór het einde start.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> achtergrondkleur, logo schaal, richting (linksboven of linksonder).</p>
+        </div>
+        <figure class="shot" data-label="logo-outro, spotlight sluit naar de punt"><img src="assets/img/toolkit/logo-outro.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Achtergrond <span class="knop">Video</span></h3>
+          <p class="wanneer">Een rustige achtergrond voor opnames op greenkey: een grote en een kleine bol die traag bewegen.</p>
+          <ol>
+            <li>Klik op <b>Achtergrond</b> en kies formaat en kleurcombinatie.</li>
+            <li>Leg de achtergrond onder de gekeyde video. Maak hem zo lang als nodig: de beweging loopt naadloos.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> kleur van achtergrond, grote en kleine bol; <em>Variatie</em> geeft telkens een andere beweging.</p>
+        </div>
+        <figure class="shot" data-label="achtergrond met twee bollen"><img src="assets/img/toolkit/achtergrond.png" alt="" onerror="this.remove()"></figure>
+      </article>
+    </section>
+
+    <!-- 06 -->
+    <section class="section" id="vormen">
+      <div class="section-head">
+        <span class="num">06</span>
+        <h2>Vormen</h2>
+        <p class="intro">De vormen uit de huisstijl, met tekst die erin verschijnt. Ze openen vanuit de punt en gaan na de leestijd weer weg.</p>
+      </div>
+
+      <article class="tool">
+        <div>
+          <h3>Titel <span class="knop">Vormen</span></h3>
+          <p class="wanneer">Een grote titel in het midden, als opener of tussenscherm.</p>
+          <ol>
+            <li>Klik op <b>Titel</b>, kies de stijl <b>Spotlight</b> of <b>Bollen</b>, het formaat en de kleur.</li>
+            <li>Typ de titel. De grootte past zich vanzelf aan: zo groot mogelijk, zonder woorden af te breken.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> titel en kleur (bij Bollen: achtergrond, beide bollen en tekstkleur apart).</p>
+        </div>
+        <figure class="shot" data-label="titel met spotlight en titel met bollen"><img src="assets/img/toolkit/titel.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Tekstballon <span class="knop">Vormen</span></h3>
+          <p class="wanneer">Een quote of korte boodschap boven beeld.</p>
+          <ol>
+            <li>Klik op <b>Tekstballon</b> en typ de tekst. Voor meerdere ballonnen na elkaar: scheid ze met een regel <code>---</code>.</li>
+            <li>Kies of de ballon naar boven of naar beneden opengaat, en hoe hij weggaat (omhoog of terug naar de punt).</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> tekst, kleur, opening, uitgang, positie.</p>
+        </div>
+        <figure class="shot" data-label="tekstballon met titel en tekst"><img src="assets/img/toolkit/tekstballon.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Spotlight <span class="knop">Vormen</span></h3>
+          <p class="wanneer">Voor langere tekst, of als venster op een foto of video.</p>
+          <ol>
+            <li>Klik op <b>Spotlight</b>, kies formaat, kleur en vulling, en typ eventueel tekst.</li>
+            <li>Versleep in After Effects de groene START- en de rode EIND-cirkel: daartussen beweegt de punt.</li>
+            <li>Vulling <b>Venster</b>: leg een foto of video onder de spotlight (of in de compositie, helemaal onderaan).</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> tekst, kleur, vulling, tekstpositie, start- en eindpunt.</p>
+        </div>
+        <figure class="shot" data-label="spotlight met tekst"><img src="assets/img/toolkit/spotlight.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Cirkel <span class="knop">Vormen</span></h3>
+          <p class="wanneer">Beeld en tekst combineren met de grote cirkel. Drie varianten:</p>
+          <ul>
+            <li><b>1</b> een gekleurde cirkel glijdt van onder in beeld, met de tekst erin;</li>
+            <li><b>2</b> het beeld zit in een cirkel die van boven binnenkomt, de tekst staat eronder;</li>
+            <li><b>3</b> een punt groeit uit tot een grote cirkel bovenaan, met de tekst erin.</li>
+          </ul>
+          <ol>
+            <li>Klik op <b>Cirkel</b>, kies variant, formaat, kleur en typ de tekst.</li>
+            <li>Leg de foto of video onder de cirkel (of in de compositie, helemaal onderaan).</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> tekst, kleur, tekstmarge (en startpunt bij variant 3).</p>
+        </div>
+        <figure class="shot" data-label="de drie cirkelvarianten"><img src="assets/img/toolkit/cirkel.png" alt="" onerror="this.remove()"></figure>
+      </article>
+    </section>
+
+    <!-- 07 -->
+    <section class="section" id="transities">
+      <div class="section-head">
+        <span class="num">07</span>
+        <h2>Transities</h2>
+        <p class="intro">Van het ene beeld naar het volgende, in de vormen van de huisstijl.</p>
+      </div>
+
+      <article class="tool">
+        <div>
+          <h3>Cirkelmatte <span class="knop">Transities</span></h3>
+          <p class="wanneer">Het volgende beeld verschijnt in een cirkel die opengaat tot het hele beeld gevuld is.</p>
+          <ol>
+            <li>Leg beeld B boven beeld A en zet de tijd op het begin van de overgang.</li>
+            <li>Selecteer beeld B en klik op <b>Cirkelmatte</b>: de cirkel wordt meteen als matte gekoppeld.</li>
+          </ol>
+          <p class="velden"><b>Instellingen:</b> middelpunt van de cirkel, openen of sluiten.</p>
+        </div>
+        <figure class="shot" data-label="cirkelmatte halverwege de overgang"><img src="assets/img/toolkit/cirkelmatte.png" alt="" onerror="this.remove()"></figure>
+      </article>
+
+      <article class="tool">
+        <div>
+          <h3>Vier cirkels <span class="knop">Transities</span></h3>
+          <p class="wanneer">Vier grote bollen in de huisstijlkleuren schuiven door beeld en dekken het even helemaal af.</p>
+          <ol>
+            <li>Klik op <b>Vier cirkels</b> en kies het formaat.</li>
+            <li>Leg de transitie boven de knip tussen twee beelden, met de marker <b>wissel</b> precies op het knippunt.</li>
+          </ol>
+          <p class="velden"><b>Instelling:</b> richting (links naar rechts of omgekeerd).</p>
+        </div>
+        <figure class="shot" data-label="vier cirkels schuiven door beeld"><img src="assets/img/toolkit/vier-cirkels.png" alt="" onerror="this.remove()"></figure>
+      </article>
+    </section>
+
+    <!-- 08 -->
+    <section class="section" id="premiere">
+      <div class="section-head">
+        <span class="num">08</span>
+        <h2>In Premiere</h2>
+        <p class="intro">De bouwstenen zijn ook te gebruiken zonder After Effects te openen, als Motion Graphics Templates (mogrt).</p>
+      </div>
+      <article class="tool">
+        <div>
+          <h3>Een bouwsteen gebruiken</h3>
+          <ol>
+            <li>Open <em>Window › Graphics Templates</em> en typ <b>LP</b> in het zoekveld.</li>
+            <li>Sleep de bouwsteen naar een spoor boven je video.</li>
+            <li>Selecteer hem op de tijdlijn: in het paneel <b>Properties</b> verschijnen de velden (tekst, kleur …).</li>
+            <li>Maak de clip langer of korter om de leestijd te bepalen.</li>
+            <li>Speelt het schokkerig af? Kies <em>Sequence › Render In to Out</em>.</li>
+          </ol>
+          <p class="velden"><b>Cirkelmatte in Premiere:</b> leg de mogrt boven clip B en geef clip B het effect <b>Track Matte Key</b> (Matte: dat spoor, Composite using: Matte Alpha).</p>
+        </div>
+        <figure class="shot" data-label="Graphics Templates en Properties in Premiere"><img src="assets/img/toolkit/premiere.png" alt="" onerror="this.remove()"></figure>
+      </article>
+      <div class="note">Voorbeeld van een snippet: logo-intro boven de spreker vanaf het begin, lower third zodra de spreker in beeld is, tekstballonnen voor kernboodschappen, logo-outro over het einde.</div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <img src="assets/logo/leerpunt-logo-wit.png" alt="Leerpunt">
+    <span>LP Toolkit · bij de Leerpunt motion guide · 2026</span>
+  </div>
+</footer>
+
+<script src="assets/js/guide.js?v=1.1"></script>
+</body>
+</html>
