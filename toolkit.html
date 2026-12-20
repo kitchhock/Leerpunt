@@ -35,6 +35,15 @@
     .beeld::backdrop { background: transparent; }
     .beeld img { max-width: 100%; max-height: calc(100dvh - 64px); width: auto; height: auto; border-radius: 12px; }
     .groot { cursor: zoom-in; }
+    .film { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 36px; text-decoration: none; color: inherit; }
+    .film .thumb { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--line); }
+    .film .thumb img { width: 100%; height: auto; transition: transform .3s; }
+    .film:hover .thumb img { transform: scale(1.02); }
+    .film .play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; background: var(--geel); display: grid; place-items: center; }
+    .film .play::after { content: ""; margin-left: 6px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--nacht); }
+    .film h3 { font-size: 22px; }
+    .film .duur { margin-top: 6px; color: var(--muted); }
+    @media (max-width: 900px) { .film { grid-template-columns: minmax(0, 1fr); } }
     kbd { font-family: var(--font-sans); font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--hemels); }
     @media (max-width: 900px) { .tool, .paneel { grid-template-columns: minmax(0, 1fr); } }
   </style>
@@ -87,6 +96,10 @@
         <h2>Aan de slag</h2>
         <p class="intro">Eén keer instellen per computer. Daarna open je de Toolkit via het Window-menu van After Effects.</p>
       </div>
+      <a class="film" href="https://screen.studio/share/eOr0IvcG" target="_blank" rel="noopener">
+        <span class="thumb"><img src="assets/img/toolkit/video-algemeen.png" alt="Video: algemene werking van de Toolkit"><span class="play" aria-hidden="true"></span></span>
+        <span><h3>Video: algemene werking</h3><p class="duur">1:53 · opent in een nieuw venster</p></span>
+      </a>
       <div class="rules">
         <div class="rule">
           <h4>Eerste keer</h4>
