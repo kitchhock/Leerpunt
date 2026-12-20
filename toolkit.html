@@ -13,6 +13,7 @@
   <style>
     /* onderdelen van de Toolkit: tekst links, screenshot rechts */
     .tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+    .tool.enkel { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
     .tool:first-of-type { border-top: 0; padding-top: 0; }
     .tool h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
     .tool h3 .knop { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--nacht); color: var(--wit); }
@@ -191,8 +192,12 @@
         <h2>Beweging &amp; tekst</h2>
         <p class="intro">Voor eigen animaties: zo beweegt wat je zelf maakt in het tempo van de huisstijl.</p>
       </div>
+      <a class="film" href="https://screen.studio/share/67oTmdh9" target="_blank" rel="noopener">
+        <span class="thumb"><img src="assets/img/toolkit/video-manueel.png" alt="Video: manuele modus"><span class="play" aria-hidden="true"></span></span>
+        <span><h3>Video: manuele modus</h3><p class="duur">2:51 · Leerpunt ease, tekst opbouwen en interlinie · opent in een nieuw venster</p></span>
+      </a>
 
-      <article class="tool">
+      <article class="tool enkel">
         <div>
           <h3>Leerpunt ease <span class="knop">Beweging</span></h3>
           <p class="wanneer">Voor elke beweging die je zelf keyframet.</p>
@@ -202,10 +207,9 @@
           </ol>
           <p class="velden"><b>Kopieer ease / Plak ease</b> neemt de curve van een bestaande beweging over en zet ze op andere keyframes.</p>
         </div>
-        <figure class="shot" data-label="keyframes met Leerpunt ease in de Graph Editor"><img src="assets/img/toolkit/ease.png" alt="" onerror="this.remove()"></figure>
       </article>
 
-      <article class="tool">
+      <article class="tool enkel">
         <div>
           <h3>Tekst opbouwen <span class="knop">Tekst</span></h3>
           <p class="wanneer">Een eigen tekstlaag per woord (of per letter) laten verschijnen en weer verdwijnen.</p>
@@ -215,10 +219,9 @@
             <li>Klik op <b>Opbouw</b> (vanaf het begin van de laag), <b>Afbraak</b> (tot het einde van de laag) of <b>Beide</b>.</li>
           </ol>
         </div>
-        <figure class="shot" data-label="tekst die per woord opbouwt"><img src="assets/img/toolkit/tekst.png" alt="" onerror="this.remove()"></figure>
       </article>
 
-      <article class="tool">
+      <article class="tool enkel">
         <div>
           <h3>Interlinie <span class="knop">Tekst</span></h3>
           <p class="wanneer">De regelafstand van een tekstlaag in verhouding tot de lettergrootte.</p>
@@ -227,7 +230,6 @@
             <li>Klik op <b>Lopende tekst</b> (111 %) of <b>Titel</b> (95 %).</li>
           </ol>
         </div>
-        <figure class="shot" data-label="interlinie bij lopende tekst"><img src="assets/img/toolkit/interlinie.png" alt="" onerror="this.remove()"></figure>
       </article>
     </section>
 
