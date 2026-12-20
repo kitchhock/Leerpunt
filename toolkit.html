@@ -13,7 +13,10 @@
   <style>
     /* onderdelen van de Toolkit: tekst links, screenshot rechts */
     .tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
-    .tool.enkel { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+    .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .duo .tool.enkel { grid-template-columns: minmax(0, 1fr); }
+    .duo .kleef { position: sticky; top: 24px; }
+    @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } .duo .kleef { position: static; order: -1; } }
     .tool:first-of-type { border-top: 0; padding-top: 0; }
     .tool h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
     .tool h3 .knop { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--nacht); color: var(--wit); }
@@ -192,11 +195,9 @@
         <h2>Beweging &amp; tekst</h2>
         <p class="intro">Voor eigen animaties: zo beweegt wat je zelf maakt in het tempo van de huisstijl.</p>
       </div>
-      <a class="film" href="https://screen.studio/share/67oTmdh9" target="_blank" rel="noopener">
-        <span class="thumb"><img src="assets/img/toolkit/video-manueel.png" alt="Video: manuele modus"><span class="play" aria-hidden="true"></span></span>
-        <span><h3>Video: manuele modus</h3><p class="duur">2:51 · Leerpunt ease, tekst opbouwen en interlinie · opent in een nieuw venster</p></span>
-      </a>
 
+      <div class="duo">
+        <div class="duo-tekst">
       <article class="tool enkel">
         <div>
           <h3>Leerpunt ease <span class="knop">Beweging</span></h3>
@@ -231,6 +232,9 @@
           </ol>
         </div>
       </article>
+        </div>
+        <a class="filmpje kleef" href="https://screen.studio/share/67oTmdh9" target="_blank" rel="noopener" title="Video: manuele modus (opent in een nieuw venster)"><img src="assets/img/toolkit/video-manueel.png" alt="Video: manuele modus"><span class="play" aria-hidden="true"></span><span class="duur">Video · 2:51</span></a>
+      </div>
     </section>
 
     <!-- 04 -->
