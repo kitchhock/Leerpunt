@@ -36,6 +36,12 @@
     .beeld img { max-width: 100%; max-height: calc(100dvh - 64px); width: auto; height: auto; border-radius: 12px; }
     .groot { cursor: zoom-in; }
     .film { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 36px; text-decoration: none; color: inherit; }
+    .filmpje { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--line); }
+    .filmpje img { width: 100%; height: auto; transition: transform .3s; }
+    .filmpje:hover img { transform: scale(1.02); }
+    .filmpje .play { position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%; background: var(--geel); display: grid; place-items: center; }
+    .filmpje .play::after { content: ""; margin-left: 5px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--nacht); }
+    .filmpje .duur { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: var(--nacht); color: var(--wit); font-family: var(--font-sans); font-size: 12px; font-weight: 700; }
     .film .thumb { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--line); }
     .film .thumb img { width: 100%; height: auto; transition: transform .3s; }
     .film:hover .thumb img { transform: scale(1.02); }
@@ -379,7 +385,7 @@
           </ol>
           <p class="velden"><b>Instellingen:</b> tekst, tekstgrootte, tekstpositie, kleur, vulling (kleur, venster of vlak over beeld), richting, start- en eindpunt.</p>
         </div>
-        <figure class="shot" data-label="spotlight met tekst"><img src="assets/img/toolkit/spotlight.png" alt="" onerror="this.remove()"></figure>
+        <a class="filmpje" href="https://screen.studio/share/zCsB8ReF" target="_blank" rel="noopener" title="Video: Spotlight (opent in een nieuw venster)"><img src="assets/img/toolkit/video-spotlight.png" alt="Video: Spotlight"><span class="play" aria-hidden="true"></span><span class="duur">Video · 4:52</span></a>
       </article>
 
       <article class="tool">
