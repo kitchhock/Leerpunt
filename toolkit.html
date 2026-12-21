@@ -31,6 +31,12 @@
     .shot::before { content: "Screenshot: " attr(data-label); padding: 24px; text-align: center; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--muted); }
     .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--wit); }
     .shot:has(img) { border-style: solid; border-color: var(--line); }
+    .downloads { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+    .dl { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 99px; font-family: var(--font-sans); font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .15s, filter .15s; }
+    .dl svg { width: 18px; height: 18px; flex: none; }
+    .dl:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .dl-tools { background: var(--ambitieus); color: var(--wit); }
+    .dl-project { background: var(--geel); color: var(--nacht); }
     .shot.vrij { display: block; min-height: 0; }
     .shot.vrij::before { display: none; }
     .shot.vrij img { position: static; display: block; width: 100%; height: auto; }
@@ -100,6 +106,11 @@
       <a href="#taalheld"><span>08</span>Taalheld</a>
       <a href="#premiere"><span>09</span>In Premiere</a>
     </nav>
+    <div class="downloads">
+      <!-- TODO: Google Drive-links invullen -->
+      <a class="dl dl-tools" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download de Toolkits</a>
+      <a class="dl dl-project" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download het AE-project</a>
+    </div>
   </aside>
 
   <main class="content">
