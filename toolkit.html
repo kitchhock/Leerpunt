@@ -13,11 +13,13 @@
   <style>
     /* onderdelen van de Toolkit: tekst links, screenshot rechts */
     .tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
-    .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+    .duo-tekst > .tool:first-child { border-top: 0; padding-top: 0; }
+    .duo-tekst > .tool:last-child { padding-bottom: 0; }
     .duo .tool.enkel { grid-template-columns: minmax(0, 1fr); }
     .duo .kleef { position: sticky; top: 24px; }
     @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } .duo .kleef { position: static; order: -1; } }
-    .tool:first-of-type { border-top: 0; padding-top: 0; }
+    .section-head + .tool, .section-head + .duo { border-top: 0; padding-top: 0; }
     .tool h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
     .tool h3 .knop { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--nacht); color: var(--wit); }
     .tool .wanneer { margin-top: 8px; color: var(--muted); }
