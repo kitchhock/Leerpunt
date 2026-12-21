@@ -31,6 +31,9 @@
     .shot::before { content: "Screenshot: " attr(data-label); padding: 24px; text-align: center; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--muted); }
     .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--wit); }
     .shot:has(img) { border-style: solid; border-color: var(--line); }
+    .shot.vrij { display: block; min-height: 0; }
+    .shot.vrij::before { display: none; }
+    .shot.vrij img { position: static; display: block; width: 100%; height: auto; }
     .paneel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
     .paneel .rule h4::before { background: var(--geel); }
     .groot { display: block; position: relative; border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--line); background: var(--wit); }
@@ -586,7 +589,7 @@
           </ol>
           <p class="velden"><b>Cirkelmatte in Premiere:</b> leg de mogrt boven clip B en geef clip B het effect <b>Track Matte Key</b> (Matte: dat spoor, Composite using: Matte Alpha).</p>
         </div>
-        <figure class="shot" data-label="Graphics Templates en Properties in Premiere"><img src="assets/img/toolkit/premiere.png" alt="Graphics Templates in Premiere met de map mogrt en de LP-bouwstenen; de logo-intro boven de spreker" onerror="this.remove()"></figure>
+        <figure class="shot vrij" data-label="Graphics Templates en Properties in Premiere"><img src="assets/img/toolkit/premiere.png" alt="Graphics Templates in Premiere met de map mogrt en de LP-bouwstenen; de logo-intro boven de spreker" onerror="this.remove()"></figure>
       </article>
       <div class="note">Voorbeeld van een snippet: logo-intro boven de spreker vanaf het begin, lower third zodra de spreker in beeld is, tekstballonnen voor kernboodschappen, logo-outro over het einde.</div>
     </section>
