@@ -301,3 +301,10 @@ html.lb-open { overflow: hidden; }
 .lb-stage video { max-width: calc(100vw - 40px); max-height: calc(100dvh - 84px); width: auto; height: auto; border-radius: 10px; background: #000; }
 .lightbox.native .lb-stage { overflow: auto; place-items: start center; }
 .lightbox.native .lb-stage video { max-width: none; max-height: none; border-radius: 0; margin: auto; }
+
+/* wisselen tussen de voorbeeldpagina en de toolkit */
+.paginas { display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--wit); box-shadow: 0 6px 18px -10px rgb(0 53 90 / .35); }
+.paginas a { padding: 9px 18px; border-radius: 99px; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--nacht); text-decoration: none; transition: background .15s, color .15s; }
+.paginas a:hover { background: var(--hemels); }
+.paginas a[aria-current="page"] { background: var(--ambitieus); color: var(--wit); }
+@media (max-width: 600px) { .hero-top { flex-wrap: wrap; gap: 16px; } .paginas { order: 3; } }
